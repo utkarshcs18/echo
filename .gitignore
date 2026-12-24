@@ -1,0 +1,6 @@
+plan.txt
+
+.env
+.venv/
+__pycache__/
+*.db

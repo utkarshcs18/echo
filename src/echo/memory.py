@@ -1,0 +1,1 @@
+"""Public Memory class (add, search, history, why, forget)"""

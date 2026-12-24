@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "echo"
+version = "0.1.0"
+description = "Chatbot memory that tracks what changed."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2",
+  "numpy>=1.26",
+  "openai>=1",
+  "sqlite-vec>=0.1.6",
+  "sentence-transformers>=3",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+mcp = ["mcp>=1.0"]
+demo = ["gradio>=4"]
+eval = ["huggingface_hub>=0.23", "tqdm>=4"]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2", "build>=1", "twine>=5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/echo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
