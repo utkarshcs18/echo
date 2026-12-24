@@ -4,3 +4,5 @@ plan.txt
 .venv/
 __pycache__/
 *.db
+.llm_cache/
+data/
