@@ -1,3 +1,5 @@
+"""Pydantic schemas: Event, Fact, Action"""
+
 from enum import Enum
 from typing import Optional,Literal
 from pydantic import BaseModel, Field, AwareDatetime 
