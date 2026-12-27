@@ -1,8 +1,10 @@
 """Pydantic schemas: Event, Fact, Action"""
 
 from enum import Enum
-from typing import Optional,Literal
-from pydantic import BaseModel, Field, AwareDatetime 
+from typing import Literal
+
+from pydantic import AwareDatetime, BaseModel, Field
+
 
 class SourceType(str, Enum):
     USER = "user"
@@ -18,31 +20,31 @@ class FactStatus(str, Enum):
     EXPIRED = "expired"
 
 class Event(BaseModel):
-    id: Optional[int] = None
+    id: int | None = None
     user_id: str
     role: SourceType
     text: str
     said_at: AwareDatetime
-    dedupe_key: Optional[str] = None
+    dedupe_key: str | None = None
 
 class CandidateFact(BaseModel):
     subject: str = "user"
     predicate: str
     value: str
     kind: Literal["new", "change" , "correction" , "temporary" , "retraction"]
-    time_phrase: Optional[str] = None
+    time_phrase: str | None = None
     quote: str
 
 class Fact(BaseModel):
-    id: Optional[int] = None
+    id: int | None = None
     user_id: str
     subject: str
     predicate: str
     value: str
     valid_from: AwareDatetime
-    valid_to: Optional[AwareDatetime] = None
+    valid_to: AwareDatetime | None = None
     recorded_at: AwareDatetime
-    invalidated_at: Optional[AwareDatetime] = None
+    invalidated_at: AwareDatetime | None = None
     source_type: SourceType = SourceType.USER
     status: FactStatus = FactStatus.ACTIVE
 
@@ -59,4 +61,4 @@ class ActionType(str, Enum):
 class Action(BaseModel):
     type: ActionType
     target_fact_ids: list[int] = Field(default_factory=list)
-    candidate: Optional[CandidateFact] = None
+    candidate: CandidateFact | None = None
