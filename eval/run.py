@@ -20,7 +20,7 @@ from eval.baseline import (
     NoMemoryBaseline,
     VectorBaseline,
 )
-from eval.datasets import ConversationSample, load_locomo
+from eval.datasets import ConversationSample, load_locomo, load_longmemeval
 from eval.judge import LLMJudge, compute_metrics
 
 
@@ -104,6 +104,12 @@ def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(description="Run Echo evaluation benchmark.")
     parser.add_argument("--dataset", default="data/locomo10.json")
+    parser.add_argument(
+        "--dataset-type",
+        choices=["locomo", "longmemeval"],
+        default="locomo",
+        help="Dataset format",
+    )
     parser.add_argument("--limit", type=int, default=1, help="Number of conversations to evaluate")
     parser.add_argument("--output", default="eval/results.jsonl")
     parser.add_argument("--model", default=os.getenv("ECHO_MODEL", "gpt-4o-mini"))
@@ -113,7 +119,10 @@ def main() -> None:
 
     backend = OpenAICompatibleLLM(model=args.model, base_url=args.base_url, api_key=args.api_key)
     llm = DiskCachedLLM(backend, model=args.model)
-    samples = load_locomo(args.dataset, limit=args.limit)
+    if args.dataset_type == "longmemeval":
+        samples = load_longmemeval(args.dataset, limit=args.limit)
+    else:
+        samples = load_locomo(args.dataset, limit=args.limit)
 
     systems: list[MemorySystem] = [
         NoMemoryBaseline(),
