@@ -72,10 +72,10 @@ flowchart LR
 
 No results yet. Echo will be tested on [LoCoMo](https://github.com/snap-research/locomo) and [LongMemEval](https://github.com/xiaowu0162/LongMemEval).
 
-| System | Accuracy | Tokens per query | p95 latency |
+<!-- | System | Accuracy | Tokens per query | p95 latency |
 | --- | --- | --- | --- |
 | Full history | – | – | – |
 | Plain vector search | – | – | – |
-| Echo | – | – | – |
+| Echo | – | – | – | -->
 
 The same answer model and judge will be used for every system. Raw outputs and failure cases will be published.
