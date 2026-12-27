@@ -1,8 +1,30 @@
+# Personal notes / roadmap
 plan.txt
 
+# Environment & secrets
 .env
+.env.*
+
+# Virtual environment & caches
 .venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# SQLite databases (including WAL/SHM sidecar files)
 *.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Runtime caches, datasets, and eval outputs
 .llm_cache/
 data/
+eval/*.jsonl
+
+# Packaging & build artifacts
+dist/
+build/
+*.egg-info/
