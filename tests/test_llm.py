@@ -1,5 +1,6 @@
 from echo.llm import DiskCachedLLM, FakeLLM
 
+
 def test_cache_calls_backend_once(tmp_path):
     fake = FakeLLM({"Pune": "moved"})
     llm = DiskCachedLLM(fake, model="fake", cache_dir=tmp_path)
